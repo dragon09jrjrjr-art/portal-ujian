@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="id" translate="no" class="notranslate">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PORTAL TEST</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Non-blocking Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body data-initial-portal="all">
+
+<!-- ===========================
+     LOADING
+============================ -->
+<div id="loading" class="loading d-none">
+    <div class="spinner-border text-primary"></div>
+</div>
+
+<!-- ===========================
+     LOGIN PORTAL
+============================ -->
+<div id="loginPage" class="container-fluid px-3">
+    <div class="row justify-content-center w-100 m-0">
+        <div class="col-xl-4 col-lg-5 col-md-7 col-sm-10 p-0">
+            <div class="cbt-auth-card">
+                <div class="cbt-auth-banner">
+                    <span class="cbt-pill-badge"><i class="bi bi-laptop"></i> Sistem Ujian Digital</span>
+                    <img id="schoolLogo" class="school-logo d-none" alt="Logo sekolah">
+                    <h2 id="loginPortalTitle">PORTAL TEST</h2>
+                    <h6 id="schoolName">Memuat...</h6>
+                </div>
+
+                <div class="p-4">
+                    <div id="loginPinGroup" class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">PIN Akses Ujian</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 text-primary"><i class="bi bi-key-fill"></i></span>
+                            <input id="txtPassword" type="password" class="form-control border-start-0 border-end-0" inputmode="numeric" placeholder="Masukkan PIN siswa" autocomplete="off">
+                            <button class="btn btn-outline-secondary bg-white border-start-0 text-secondary toggle-pass-btn" type="button" data-target="txtPassword" title="Tampilkan/Sembunyikan PIN"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <button id="btnLogin" class="btn btn-primary w-100 py-2 fw-bold">
+                        <i class="bi bi-box-arrow-in-right"></i> MASUK PORTAL UJIAN
+                    </button>
+
+                    <hr id="loginRoleDivider" class="my-4">
+
+                    <div id="loginRoleActions" class="row g-2">
+                        <div class="col-6" id="loginTeacherCol">
+                            <button id="btnOpenTeacher" class="btn btn-outline-primary w-100 btn-sm py-2">
+                                <i class="bi bi-person-badge"></i> Login Guru
+                            </button>
+                        </div>
+                        <div class="col-6" id="loginAdminCol">
+                            <button id="btnOpenAdmin" class="btn btn-outline-secondary w-100 btn-sm py-2">
+                                <i class="bi bi-shield-lock"></i> Login Admin
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4 pt-2 border-top">
+                        <small class="text-muted" style="font-size: 11px;">© 2026 Portal Test • <strong class="text-primary">Dmsteam</strong></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===========================
+     PORTAL PESERTA UJIAN
+============================ -->
+<div id="portalPage" class="container py-4" style="display:none;">
+    <div class="cbt-topbar d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <img id="portalSchoolLogo" class="school-logo-topbar d-none" alt="Logo sekolah">
+            <div>
+                <div class="badge bg-info text-dark fw-bold mb-1" style="font-size: 10px; letter-spacing: 0.6px;">PORTAL PESERTA UJIAN</div>
+                <h2 id="portalSchoolName" class="cbt-topbar-title">PORTAL TEST</h2>
+                <p class="cbt-topbar-sub">Lengkapi identitas &amp; pilih kelas Anda untuk mengikuti ujian hari ini.</p>
+            </div>
+        </div>
+        <button id="btnLogoutPortal" class="btn btn-light btn-sm fw-bold text-primary px-3">
+            <i class="bi bi-box-arrow-left"></i> Keluar Portal
+        </button>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-vcard-fill me-2"></i>Identitas Peserta Ujian</h5>
+                    <div id="studentLoginFields" class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Nama Lengkap Siswa <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white text-primary"><i class="bi bi-person-fill"></i></span>
+                            <input id="txtStudentName" type="text" class="form-control" placeholder="Ketik nama lengkap Anda" autocomplete="name">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Kelas Peserta <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white text-primary"><i class="bi bi-door-open-fill"></i></span>
+                            <select id="cmbClass" class="form-select">
+                                <option value="">-- Pilih Kelas (Jadwal Aktif) --</option>
+                            </select>
+                        </div>
+                        <div class="form-text small">Hanya kelas dengan jadwal ujian aktif hari ini yang ditampilkan.</div>
+                    </div>
+
+                    <div id="portalSubjectGroup" class="mb-4 d-none">
+                        <div class="p-2 px-3 rounded-3 border bg-primary-subtle text-primary-emphasis small fw-semibold d-flex align-items-center gap-2">
+                            <i class="bi bi-journal-bookmark-fill text-primary"></i>
+                            <span id="portalSubjectHelper">Otomatis menampilkan mapel aktif sesuai jadwal kelas terpilih.</span>
+                        </div>
+                    </div>
+
+                    <div class="cbt-rule-box">
+                        <div class="fw-bold mb-1"><i class="bi bi-shield-check me-1"></i>Tata Tertib Ujian:</div>
+                        <ul class="mb-0 ps-3 small">
+                            <li>Pastikan nama lengkap dan kelas sudah benar sebelum memulai.</li>
+                            <li>Dilarang berpindah tab, membuka aplikasi lain, atau keluar jendela ujian selama tes berlangsung.</li>
+                            <li>Setiap aktivitas keluar halaman tercatat otomatis oleh pengawas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-laptop text-primary me-2"></i><span id="portalExamListTitle">Daftar Ujian Hari Ini</span></h5>
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="button" id="btnRefreshPortalExams" class="btn btn-xs btn-outline-primary py-0 px-2" title="Muat ulang daftar kelas &amp; jadwal terbaru">
+                                <i class="bi bi-arrow-clockwise"></i> Segarkan
+                            </button>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Live Schedule</span>
+                        </div>
+                    </div>
+                    <div id="examList">
+                        <div class="text-center py-5 text-secondary">
+                            <i class="bi bi-arrow-left-circle fs-1 text-primary opacity-50 d-block mb-2"></i>
+                            <div class="fw-semibold">Silakan pilih Kelas terlebih dahulu</div>
+                            <div class="small">Jadwal ujian aktif hari ini akan tampil otomatis di sini.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <small class="text-muted" style="font-size: 12px;">© 2026 Portal Test • Developed by <strong class="text-primary">Dmsteam</strong></small>
+    </div>
+</div>
+
+<!-- ===========================
+     LOGIN GURU
+============================ -->
+<div id="teacherLoginPage" class="container-fluid px-3" style="display:none;">
+    <div class="row justify-content-center w-100 m-0">
+        <div class="col-xl-4 col-lg-5 col-md-7 col-sm-10 p-0">
+            <div class="cbt-auth-card">
+                <div class="cbt-auth-banner">
+                    <span class="cbt-pill-badge"><i class="bi bi-person-workspace"></i> Panel Pengawas &amp; Guru</span>
+                    <img id="teacherSchoolLogo" class="school-logo d-none" alt="Logo sekolah">
+                    <h2>LOGIN GURU</h2>
+                </div>
+                <div class="p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white text-primary"><i class="bi bi-person"></i></span>
+                            <input id="txtTeacherUser" type="text" class="form-control" placeholder="Username guru" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white text-primary"><i class="bi bi-lock"></i></span>
+                            <input id="txtTeacherPassword" type="password" class="form-control border-end-0" placeholder="Password guru" autocomplete="off">
+                            <button class="btn btn-outline-secondary bg-white border-start-0 text-secondary toggle-pass-btn" type="button" data-target="txtTeacherPassword" title="Tampilkan/Sembunyikan Password"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <button id="btnTeacherLogin" class="btn btn-primary w-100 py-2 fw-bold">
+                        <i class="bi bi-box-arrow-in-right"></i> MASUK PANEL GURU
+                    </button>
+
+                    <div id="teacherAuthNavRow" class="row g-2 mt-2">
+                        <div class="col-6" id="teacherOpenAdminCol">
+                            <button id="btnTeacherOpenAdmin" class="btn btn-outline-primary w-100 btn-sm py-2">
+                                <i class="bi bi-shield-lock"></i> Login Admin
+                            </button>
+                        </div>
+                        <div class="col-6" id="teacherBackCol">
+                            <button id="btnBackTeacher" class="btn btn-outline-secondary w-100 btn-sm py-2">
+                                <i class="bi bi-arrow-left"></i> Kembali
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===========================
+     DASHBOARD GURU
+============================ -->
+<div id="teacherPage" class="container py-4" style="display:none;">
+    <div class="cbt-topbar d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <div>
+            <span class="badge bg-info text-dark fw-bold mb-1" style="font-size: 10px;">PANEL GURU &amp; PENGAWAS</span>
+            <h2 class="cbt-topbar-title">Panel Guru</h2>
+            <div id="teacherWelcome" class="cbt-topbar-sub">Memuat tugas...</div>
+        </div>
+        <button id="btnLogoutTeacher" class="btn btn-light btn-sm fw-bold text-danger px-3">
+            <i class="bi bi-box-arrow-left"></i> Logout
+        </button>
+    </div>
+
+    <div id="teacherContent"></div>
+</div>
+
+<!-- ===========================
+     LOGIN ADMIN
+============================ -->
+<div id="adminLoginPage" class="container-fluid px-3" style="display:none;">
+    <div class="row justify-content-center w-100 m-0">
+        <div class="col-xl-4 col-lg-5 col-md-7 col-sm-10 p-0">
+            <div class="cbt-auth-card">
+                <div class="cbt-auth-banner">
+                    <span class="cbt-pill-badge"><i class="bi bi-shield-lock-fill"></i> Administrator Portal</span>
+                    <img id="adminSchoolLogo" class="school-logo d-none" alt="Logo sekolah">
+                    <h2>LOGIN ADMIN</h2>
+                    <h6>Pusat Kendali &amp; Manajemen Ujian</h6>
+                </div>
+                <div class="p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white text-primary"><i class="bi bi-person-fill-gear"></i></span>
+                            <input id="txtAdminUser" type="text" class="form-control" placeholder="Username admin" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white text-primary"><i class="bi bi-lock-fill"></i></span>
+                            <input id="txtAdminPassword" type="password" class="form-control border-end-0" placeholder="Password admin" autocomplete="off">
+                            <button class="btn btn-outline-secondary bg-white border-start-0 text-secondary toggle-pass-btn" type="button" data-target="txtAdminPassword" title="Tampilkan/Sembunyikan Password"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <button id="btnAdminLogin" class="btn btn-primary w-100 py-2 fw-bold">
+                        <i class="bi bi-shield-check"></i> MASUK ADMIN
+                    </button>
+
+                    <button id="btnBackPortal" class="btn btn-outline-secondary w-100 mt-2 btn-sm py-2">
+                        <i class="bi bi-arrow-left"></i> Kembali ke Portal
+                    </button>
+
+                    <div class="text-center mt-4 pt-2 border-top">
+                        <small class="text-muted" style="font-size: 11px;">© 2026 Portal Test • <strong class="text-primary">Dmsteam</strong></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===========================
+     DASHBOARD ADMIN
+============================ -->
+<div id="adminPage" style="display:none;">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-xl-2 bg-dark cbt-sidebar text-white min-vh-100 p-3 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="cbt-sidebar-brand">
+                        <div class="badge bg-primary text-white mb-1" style="font-size: 10px; letter-spacing: 1px;">PORTAL ADMINISTRASI</div>
+                        <h4>PORTAL TEST</h4>
+                        <small>Admin Control Center</small>
+                    </div>
+
+                    <div class="d-grid gap-1">
+                        <button id="menuDashboard" class="btn btn-outline-light">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </button>
+                        <button id="menuMonitorSchedules" class="btn btn-outline-light">
+                            <i class="bi bi-activity"></i> Monitoring Jadwal
+                        </button>
+                        <button id="menuMonitorQuestions" class="btn btn-outline-light">
+                            <i class="bi bi-layers"></i> Monitor Bank Soal
+                        </button>
+                        <button id="menuClasses" class="btn btn-outline-light">
+                            <i class="bi bi-door-open"></i> Kelas
+                        </button>
+                        <button id="menuSubjects" class="btn btn-outline-light">
+                            <i class="bi bi-book"></i> Mata Pelajaran
+                        </button>
+                        <button id="menuTests" class="btn btn-outline-light">
+                            <i class="bi bi-journal-check"></i> Bank Soal / Test
+                        </button>
+                        <button id="menuSchedules" class="btn btn-outline-light">
+                            <i class="bi bi-calendar3"></i> Jadwal
+                        </button>
+                        <button id="menuTeachers" class="btn btn-outline-light">
+                            <i class="bi bi-person-badge"></i> Guru
+                        </button>
+                        <button id="menuViolations" class="btn btn-outline-light">
+                            <i class="bi bi-shield-exclamation"></i> Pelanggaran
+                        </button>
+                        <button id="menuScores" class="btn btn-outline-light">
+                            <i class="bi bi-bar-chart-line-fill"></i> Rekap Nilai
+                        </button>
+                        <button id="menuChecklist" class="btn btn-outline-light">
+                            <i class="bi bi-card-checklist"></i> Ceklist Ujian
+                        </button>
+                        <button id="menuSettings" class="btn btn-outline-light">
+                            <i class="bi bi-gear"></i> Pengaturan
+                        </button>
+                        <button id="menuFormKop" class="btn btn-outline-light">
+                            <i class="bi bi-card-heading"></i> Kop Google Form
+                        </button>
+                        <button id="menuAI" class="btn btn-outline-light" style="background: rgba(14, 165, 233, 0.16); border: 1px solid rgba(56, 189, 248, 0.32);">
+                            <i class="bi bi-stars" style="color: #38bdf8;"></i> AI Generator
+                        </button>
+                        <button id="menuGuide" class="btn btn-outline-light">
+                            <i class="bi bi-book-half"></i> Panduan &amp; FAQ
+                        </button>
+
+                        <hr class="border-light opacity-25 my-2">
+
+                        <button id="btnLogoutAdmin" class="btn btn-danger">
+                            <i class="bi bi-box-arrow-left"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-center pt-3 border-top border-light border-opacity-10 mt-4">
+                    <small class="text-white-50" style="font-size: 11px;">Powered by <strong class="text-white">Dmsteam</strong></small>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="col-lg-9 col-xl-10 p-3 p-md-4">
+                <div class="cbt-admin-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1"><i class="bi bi-grid-1x2-fill"></i> Admin</span>
+                        <h3 id="pageTitle">Dashboard</h3>
+                    </div>
+                    <span class="badge bg-light text-secondary border"><i class="bi bi-circle-fill text-success me-1" style="font-size: 8px;"></i>Sistem Aktif</span>
+                </div>
+
+                <div id="adminContent">
+                    <!-- Konten Dinamis -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL FORM
+====================================== -->
+<div class="modal fade" id="formModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header">
+                <h5 class="modal-title" id="formTitle">Form</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="dynamicForm"></form>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button id="btnSave" class="btn btn-primary fw-bold px-4"><i class="bi bi-save"></i> SIMPAN</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL JADWAL CEPAT (MULTI-TINGKAT)
+====================================== -->
+<div class="modal fade" id="batchScheduleModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header">
+                <div>
+                    <h5 class="modal-title mb-1"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Jadwal Cepat Multi-Tingkat</h5>
+                    <p class="text-secondary small mb-0">Jadwalkan satu ujian serentak untuk beberapa tingkatan kelas dalam 1 kali klik.</p>
+                </div>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4" id="batchScheduleModalBody">
+                <form id="batchScheduleForm">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-7">
+                            <label class="form-label fw-bold small text-secondary">Pilih Ujian / Test <span class="text-danger">*</span></label>
+                            <select id="batchTestSelect" class="form-select" required>
+                                <option value="">-- Memuat Ujian... --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold small text-secondary">Tipe Ujian</label>
+                            <select id="batchTipeUjian" class="form-select">
+                                <option value="Utama">Utama</option>
+                                <option value="Susulan">Susulan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold small text-secondary">Hari Ke- <span class="text-muted">(Kelompok)</span></label>
+                            <input type="number" min="1" id="batchHariKe" class="form-control" placeholder="Contoh: 1" value="1">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold small text-secondary">Tanggal Ujian <span class="text-danger">*</span></label>
+                            <input type="date" id="batchTanggal" class="form-control" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold small text-secondary">Jam Mulai <span class="text-danger">*</span></label>
+                            <input type="time" id="batchJamMulai" class="form-control" value="08:00" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold small text-secondary">Jam Selesai <span class="text-danger">*</span></label>
+                            <input type="time" id="batchJamSelesai" class="form-control" value="09:30" required>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-3 border bg-light mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                            <span class="fw-bold small text-dark"><i class="bi bi-filter-circle me-1 text-primary"></i>Pilih Kelompok Tingkatan Cepat:</span>
+                            <span id="batchSelectedBadge" class="badge bg-primary">0 Kelas Terpilih</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <button type="button" class="btn btn-sm btn-outline-primary fw-semibold btnPreset" data-preset="1-3"><i class="bi bi-mortarboard-fill me-1"></i>Tingkat 1 - 3</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary fw-semibold btnPreset" data-preset="4-5"><i class="bi bi-mortarboard-fill me-1"></i>Tingkat 4 - 5</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary fw-semibold btnPreset" data-preset="4-6"><i class="bi bi-mortarboard-fill me-1"></i>Tingkat 4 - 6</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary fw-semibold btnPreset" data-preset="7-10"><i class="bi bi-mortarboard-fill me-1"></i>Tingkat 7 - 10</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary fw-semibold btnPreset" data-preset="11-12"><i class="bi bi-mortarboard-fill me-1"></i>Tingkat 11 - 12</button>
+                            <button type="button" class="btn btn-sm btn-outline-success fw-semibold btnPreset" data-preset="all"><i class="bi bi-check-all me-1"></i>Pilih Semua (1-12)</button>
+                            <button type="button" class="btn btn-sm btn-outline-danger fw-semibold btnPreset" data-preset="none"><i class="bi bi-x-circle me-1"></i>Reset</button>
+                        </div>
+
+                        <label class="form-label fw-bold small text-secondary mb-2">Centang Kelas yang Diikutsertakan:</label>
+                        <div id="batchClassCheckboxes" class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2">
+                            <div class="col text-center py-2 text-muted small">Memuat daftar kelas...</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button id="btnSubmitBatchSchedule" class="btn btn-primary fw-bold px-4">
+                    <i class="bi bi-lightning-charge-fill me-1"></i> Simpan Jadwal Sekaligus
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CEKLIS JADWAL PER HARI KE- -->
+<div class="modal fade" id="dayChecklistScheduleModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header">
+                <div>
+                    <h5 class="modal-title mb-1"><i class="bi bi-check2-square text-primary me-2"></i>Ceklis Jadwal Per Hari Ke-</h5>
+                    <p class="text-secondary small mb-0">Pilih Kelas &amp; Hari Ke-, lalu centang Bank Soal / Mapel mana saja yang diujikan pada hari tersebut.</p>
+                </div>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-2 col-6">
+                        <label class="form-label fw-bold small text-secondary">Hari Ke- <span class="text-danger">*</span></label>
+                        <input type="number" min="1" id="dayChkHariKe" class="form-control fw-bold" value="1">
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <label class="form-label fw-bold small text-secondary">Tanggal Ujian <span class="text-danger">*</span></label>
+                        <input type="date" id="dayChkTanggal" class="form-control" required>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <label class="form-label fw-bold small text-secondary">Jam Mulai <span class="text-danger">*</span></label>
+                        <input type="time" id="dayChkJamMulai" class="form-control" value="08:00" required>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <label class="form-label fw-bold small text-secondary">Jam Selesai <span class="text-danger">*</span></label>
+                        <input type="time" id="dayChkJamSelesai" class="form-control" value="09:30" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold small text-secondary">Tipe Ujian</label>
+                        <select id="dayChkTipeUjian" class="form-select">
+                            <option value="Utama">Utama</option>
+                            <option value="Susulan">Susulan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-3 border bg-light mb-3">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <span class="fw-bold small text-dark"><i class="bi bi-people-fill me-1 text-primary"></i>1. Pilih Kelas Peserta:</span>
+                        <div class="d-flex flex-wrap align-items-center gap-1">
+                            <button type="button" class="btn btn-xs btn-outline-success fw-semibold py-0 px-2" id="btnDayChkAllClasses">Pilih Semua</button>
+                            <button type="button" class="btn btn-xs btn-outline-danger fw-semibold py-0 px-2" id="btnDayChkNoneClasses">Reset</button>
+                            <span id="dayChkClassBadge" class="badge bg-primary ms-1">0 Kelas</span>
+                        </div>
+                    </div>
+                    <div id="dayChkClassList" class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-2">
+                        <div class="col text-center py-2 text-muted small">Memuat kelas...</div>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-3 border bg-white">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <span class="fw-bold small text-dark"><i class="bi bi-journal-check me-1 text-success"></i>2. Centang Bank Soal / Mapel untuk Hari Ini:</span>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <div class="form-check form-switch m-0 small">
+                                <input class="form-check-input" type="checkbox" id="dayChkMatchClassOnly" checked>
+                                <label class="form-check-label fw-semibold" for="dayChkMatchClassOnly">Sesuai kelas terpilih saja</label>
+                            </div>
+                            <input type="search" id="dayChkSearchTest" class="form-control form-control-sm" style="width:200px;" placeholder="Cari mapel / bank soal...">
+                            <button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" id="btnDayChkSelectAllTests">Centang Semua</button>
+                            <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" id="btnDayChkClearTests">Kosongkan</button>
+                            <span id="dayChkTestBadge" class="badge bg-success">0 Bank Soal</span>
+                        </div>
+                    </div>
+                    <div id="dayChkTestList" class="row row-cols-1 row-cols-md-2 g-2" style="max-height: 320px; overflow-y: auto;">
+                        <div class="col text-center py-3 text-muted small">Memuat bank soal...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4 d-flex justify-content-between align-items-center">
+                <div class="small text-secondary" id="dayChkSummaryText">Pilih kelas dan centang bank soal untuk Hari Ke-1.</div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button id="btnSubmitDayChecklist" class="btn btn-primary fw-bold px-4">
+                        <i class="bi bi-check2-circle me-1"></i> Simpan Jadwal Hari Ke-1
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL PRINT JADWAL UJIAN -->
+<div class="modal fade" id="printScheduleModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header">
+                <div>
+                    <h5 class="modal-title mb-1"><i class="bi bi-printer-fill text-primary me-2"></i>Cetak / Print Jadwal Ujian</h5>
+                    <p class="text-secondary small mb-0">Filter jadwal sesuai kebutuhan (misalnya yang sedang aktif atau per kelas/hari), lalu klik Cetak.</p>
+                </div>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-2 mb-3 p-3 rounded-3 border bg-light">
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold mb-1">Status Jadwal</label>
+                        <select id="printSchedStatus" class="form-select form-select-sm">
+                            <option value="AKTIF">Hanya yang Aktif</option>
+                            <option value="ALL">Semua (Aktif &amp; Nonaktif)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold mb-1">Filter Hari Ke-</label>
+                        <select id="printSchedDay" class="form-select form-select-sm">
+                            <option value="ALL">Semua Hari</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold mb-1">Filter Kelas</label>
+                        <select id="printSchedClass" class="form-select form-select-sm">
+                            <option value="ALL">Semua Kelas</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="printSchedulePreview" class="border rounded-3 p-3 bg-white"></div>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                <button id="btnExecutePrintSchedule" class="btn btn-primary fw-bold px-4">
+                    <i class="bi bi-printer me-1"></i> Cetak / Simpan PDF
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL WIZARD PEMBAGI JADWAL OTOMATIS -->
+<div class="modal fade" id="autoScheduleWizardModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header">
+                <div>
+                    <h5 class="modal-title mb-1"><i class="bi bi-magic text-primary me-2"></i>Wizard Pembagi Jadwal Ujian Otomatis</h5>
+                    <p class="text-secondary small mb-0">Membagi mapel sama rata ke beberapa hari, memisahkan mapel hitungan agar tidak satu hari, dan menyelaraskan jadwal antar kelas.</p>
+                </div>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-2 col-6">
+                        <label class="form-label fw-bold small text-secondary">Jumlah Hari <span class="text-danger">*</span></label>
+                        <input type="number" min="1" max="30" id="wizTotalDays" class="form-control fw-bold" value="5">
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <label class="form-label fw-bold small text-secondary">Tanggal Hari Ke-1 <span class="text-danger">*</span></label>
+                        <input type="date" id="wizStartDate" class="form-control">
+                        <div class="form-check mt-1">
+                            <input class="form-check-input" type="checkbox" id="wizSkipSunday" checked>
+                            <label class="form-check-label small text-secondary" for="wizSkipSunday">Lewati hari Minggu</label>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <label class="form-label fw-bold small text-secondary">Jam Mulai</label>
+                        <input type="time" id="wizJamMulai" class="form-control" value="08:00">
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <label class="form-label fw-bold small text-secondary">Jam Selesai</label>
+                        <input type="time" id="wizJamSelesai" class="form-control" value="09:30">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold small text-secondary">Tipe Ujian</label>
+                        <select id="wizTipeUjian" class="form-select">
+                            <option value="Utama">Utama</option>
+                            <option value="Susulan">Susulan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-lg-6">
+                        <div class="p-3 rounded-3 border bg-light h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small text-dark"><i class="bi bi-calculator me-1 text-danger"></i>Mapel Hitungan (Dipisah Tidak Satu Hari):</span>
+                                <span id="wizCalcBadge" class="badge bg-danger">0 Mapel</span>
+                            </div>
+                            <div id="wizCalcSubjectsList" class="d-flex flex-wrap gap-1" style="max-height:140px; overflow-y:auto;"></div>
+                            <div class="form-text small mt-1">Mapel yang dicentang otomatis dipisah ke hari yang berbeda (misal Matematika &amp; IPA tidak digabung dalam 1 hari).</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="p-3 rounded-3 border bg-light h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold small text-dark"><i class="bi bi-people-fill me-1 text-primary"></i>Kelas yang Dijadwalkan:</span>
+                                <div class="d-flex gap-1 align-items-center">
+                                    <button type="button" id="btnWizAllClasses" class="btn btn-xs btn-outline-success py-0 px-2">Semua</button>
+                                    <button type="button" id="btnWizNoneClasses" class="btn btn-xs btn-outline-secondary py-0 px-2">Reset</button>
+                                    <span id="wizClassBadge" class="badge bg-primary">0 Kelas</span>
+                                </div>
+                            </div>
+                            <div id="wizClassList" class="d-flex flex-wrap gap-1" style="max-height:140px; overflow-y:auto;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center mb-3">
+                    <button type="button" id="btnWizGeneratePlan" class="btn btn-primary fw-bold px-4">
+                        <i class="bi bi-cpu-fill me-1"></i> Susun Rancangan Jadwal Otomatis
+                    </button>
+                </div>
+
+                <div id="wizPreviewWrap" class="d-none">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <h6 class="fw-bold m-0 text-dark"><i class="bi bi-calendar2-week text-success me-1"></i>Hasil Pembagian Otomatis (Bisa Diedit Sebelum Simpan)</h6>
+                        <span id="wizPlanSummaryBadge" class="badge bg-success">0 Jadwal</span>
+                    </div>
+                    <div id="wizPreviewBody" class="d-flex flex-column gap-2"></div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button id="btnWizSaveAll" class="btn btn-success fw-bold px-4 d-none">
+                    <i class="bi bi-check2-all me-1"></i> Simpan Semua Jadwal
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL EDIT SOAL & INSERT GAMBAR
+====================================== -->
+<div class="modal fade modal-stacked" id="editQuestionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header">
+                <div>
+                    <h5 class="modal-title mb-1" id="editQ_modalTitle"><i class="bi bi-pencil-square text-warning me-2"></i>Edit Soal &amp; Sisipkan Gambar</h5>
+                    <p class="text-secondary small mb-0">Ubah teks soal, atur gambar/diagram pendukung, kunci jawaban, dan bobot poin.</p>
+                </div>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="editQuestionForm">
+                    <input type="hidden" id="editQ_rowIndex">
+                    <input type="hidden" id="editQ_testId">
+                    <input type="hidden" id="editQ_testName">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-secondary">Teks Pertanyaan <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="editQ_pertanyaan" rows="3" placeholder="Tuliskan butir soal atau pertanyaan..." required></textarea>
+                    </div>
+
+                    <div class="p-3 mb-3 border rounded-3 bg-light">
+                        <label class="form-label fw-bold small text-dark d-flex align-items-center justify-content-between">
+                            <span><i class="bi bi-image text-primary me-2 fs-5"></i> Gambar / Diagram / Ilustrasi Soal</span>
+                            <button class="btn btn-sm btn-primary fw-semibold" type="button" id="btnGenEditQImg" title="Buat gambar otomatis dengan AI sesuai teks soal">
+                                <i class="bi bi-stars me-1"></i> Generate Gambar AI
+                            </button>
+                        </label>
+                        <div class="input-group input-group-sm mb-2">
+                            <input type="file" class="form-control" id="editQ_file" accept="image/png,image/jpeg,image/webp,image/gif">
+                            <button class="btn btn-outline-success fw-semibold" type="button" id="btnUploadEditQImg">
+                                <i class="bi bi-cloud-arrow-up-fill me-1"></i> Upload ke Drive
+                            </button>
+                        </div>
+                        <div class="input-group mb-2">
+                            <span class="input-group-text bg-white"><i class="bi bi-link-45deg"></i></span>
+                            <input type="text" class="form-control" id="editQ_gambar" placeholder="Tempel URL gambar (https://... atau link Google Drive sharing)">
+                            <button class="btn btn-outline-primary" type="button" id="btnPreviewEditQImg"><i class="bi bi-eye"></i> Pratinjau</button>
+                            <button class="btn btn-outline-danger" type="button" id="btnClearEditQImg" title="Hapus Gambar"><i class="bi bi-trash"></i></button>
+                        </div>
+                        <small class="text-muted d-block mb-2">Gambar yang di-generate AI atau di-upload otomatis tersimpan di folder tersendiri: <code>Arsip Ujian Portal / &lt;Kelas&gt; / Gambar Soal</code>.</small>
+                        <div id="editQ_imgPreviewContainer" class="p-2 border rounded bg-white text-center d-none">
+                            <img id="editQ_imgPreview" style="max-height: 160px; max-width: 100%; object-fit: contain; border-radius: 6px;" src="" alt="Pratinjau Gambar Soal">
+                            <div class="small text-muted mt-1"><i class="bi bi-check-circle text-success me-1"></i>Gambar siap ditampilkan pada lembar ujian &amp; Google Form</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-secondary">Tipe Soal</label>
+                            <select class="form-select" id="editQ_tipe">
+                                <option value="Pilihan Ganda">Pilihan Ganda</option>
+                                <option value="Pilihan Ganda Kompleks">Pilihan Ganda Kompleks</option>
+                                <option value="Benar/Salah">Benar / Salah</option>
+                                <option value="Menjodohkan">Menjodohkan</option>
+                                <option value="Esai">Esai / Uraian</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold small text-secondary">Kunci Jawaban</label>
+                            <input type="text" class="form-control" id="editQ_kunci" placeholder="Contoh: A atau A, C">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold small text-secondary">Poin / Bobot</label>
+                            <input type="number" class="form-control" id="editQ_poin" value="10" min="1">
+                        </div>
+                    </div>
+
+                    <div id="editQ_optionsWrapper" class="p-3 border rounded-3 bg-white mb-3">
+                        <label class="form-label fw-bold small text-secondary mb-2">Pilihan Opsi Jawaban:</label>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <div class="input-group input-group-sm"><span class="input-group-text fw-bold">A</span><input type="text" class="form-control" id="editQ_opsiA" placeholder="Opsi A"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group input-group-sm"><span class="input-group-text fw-bold">B</span><input type="text" class="form-control" id="editQ_opsiB" placeholder="Opsi B"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group input-group-sm"><span class="input-group-text fw-bold">C</span><input type="text" class="form-control" id="editQ_opsiC" placeholder="Opsi C"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group input-group-sm"><span class="input-group-text fw-bold">D</span><input type="text" class="form-control" id="editQ_opsiD" placeholder="Opsi D"></div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="input-group input-group-sm"><span class="input-group-text fw-bold">E</span><input type="text" class="form-control" id="editQ_opsiE" placeholder="Opsi E (Opsional)"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold small text-secondary">Indikator Soal <span class="text-muted fw-normal">(untuk Kisi-Kisi)</span></label>
+                            <input type="text" class="form-control form-control-sm" id="editQ_indikator" placeholder="Contoh: Disajikan diagram sel, siswa dapat menentukan fungsi organel X">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small text-secondary">Level Kognitif</label>
+                            <select class="form-select form-select-sm" id="editQ_level">
+                                <option value="L1">L1 (Pengetahuan/Pemahaman)</option>
+                                <option value="L2" selected>L2 (Aplikasi/Penerapan)</option>
+                                <option value="L3">L3 (Penalaran/HOTS)</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button id="btnSaveEditQuestion" class="btn btn-primary fw-bold px-4">
+                    <i class="bi bi-save me-1"></i> Simpan Perubahan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL DOKUMEN PERANGKAT UJIAN (5 DOKUMEN)
+====================================== -->
+<div class="modal fade modal-stacked" id="examDocsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header">
+                <div>
+                    <span class="badge bg-info text-dark mb-2 fw-bold"><i class="bi bi-file-earmark-check-fill me-1"></i>Perangkat Ujian Otomatis</span>
+                    <h5 class="modal-title mb-1" id="examDocsModalTitle">Dokumen Administrasi Ujian</h5>
+                    <p class="text-secondary small mb-0" id="examDocsModalSubTitle">5 Dokumen resmi terbentuk otomatis di Google Drive sesuai letak Spreadsheet.</p>
+                </div>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4" id="examDocsModalBody">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary"></div>
+                    <div class="mt-2 text-secondary">Memuat tautan dokumen...</div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4 d-flex justify-content-between">
+                <button id="btnRegenerateDocs" class="btn btn-outline-primary fw-bold">
+                    <i class="bi bi-arrow-repeat me-1"></i> Buat Ulang / Sinkronkan Dokumen
+                </button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL KONFIRMASI HAPUS
+====================================== -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white border-0">
+                <h5 class="modal-title fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Hapus</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">Apakah Anda yakin ingin menghapus data ini?</div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button id="btnDelete" class="btn btn-danger fw-bold">Hapus</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL KONFIRMASI AKSI KUSTOM
+====================================== -->
+<div class="modal fade modal-stacked" id="confirmActionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div id="confirmActionHeader" class="modal-header cbt-modal-header border-0">
+                <h5 class="modal-title fw-bold" id="confirmActionTitle"><i class="bi bi-question-circle-fill me-2"></i>Konfirmasi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="confirmActionMessage" class="mb-0" style="white-space: pre-line;">Apakah Anda yakin ingin melanjutkan tindakan ini?</div>
+                <div id="confirmActionPhraseWrap" class="mt-3 d-none">
+                    <label for="confirmActionPhraseInput" id="confirmActionPhraseLabel" class="form-label fw-bold small text-danger"></label>
+                    <input type="text" id="confirmActionPhraseInput" class="form-control" autocomplete="off" placeholder="Ketik kata konfirmasi...">
+                    <div id="confirmActionPhraseError" class="invalid-feedback">Kata konfirmasi belum sesuai.</div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button type="button" id="confirmActionCancel" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" id="confirmActionOk" class="btn btn-primary fw-bold px-4">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL INPUT LINK / TEKS KUSTOM
+====================================== -->
+<div class="modal fade modal-stacked" id="promptInputModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header cbt-modal-header border-0">
+                <h5 class="modal-title fw-bold" id="promptInputTitle"><i class="bi bi-link-45deg me-2"></i>Masukkan Data</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-4">
+                <label for="promptInputValue" id="promptInputLabel" class="form-label fw-semibold"></label>
+                <input type="text" id="promptInputValue" class="form-control" autocomplete="off">
+                <div id="promptInputError" class="invalid-feedback">Nilai tidak boleh kosong.</div>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button type="button" id="promptInputCancel" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" id="promptInputOk" class="btn btn-primary fw-bold px-4"><i class="bi bi-save me-1"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     EXAM IFRAME CONTAINER
+====================================== -->
+<div id="examIframeContainer" style="display:none;" translate="no" class="notranslate">
+    <div class="iframe-toolbar">
+        <span class="iframe-toolbar-title">
+            <span class="badge bg-primary border border-info-subtle"><i class="bi bi-shield-lock-fill"></i> Ujian</span>
+            <span id="examIframeTitle">Sedang Mengerjakan Ujian</span>
+            <span id="examElapsedTimer" class="badge bg-info text-dark fw-bold ms-1"><i class="bi bi-stopwatch me-1"></i>0j 0m 0d</span>
+        </span>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span id="cheatWarningBadge" class="badge bg-warning text-dark d-none">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                Pelanggaran: <span id="cheatCount">0</span> Kali
+            </span>
+            <button id="btnSwitchNativeExam" class="btn btn-sm btn-warning text-dark fw-semibold d-none" type="button" title="Kerjakan soal langsung di portal tanpa iframe Google Form">
+                <i class="bi bi-window-stack"></i> Mode Portal
+            </button>
+            <button id="btnCopyExamLink" class="btn btn-sm btn-outline-light d-none" type="button" title="Salin link Google Form untuk dibuka di browser luar">
+                <i class="bi bi-copy"></i> Salin Link
+            </button>
+            <button id="btnOpenExamExternal" class="btn btn-sm btn-outline-light" type="button" title="Buka formulir ujian di tab baru (memerlukan sandi pengawas)">
+                <i class="bi bi-box-arrow-up-right"></i> Buka Tab Baru
+            </button>
+            <button id="btnExitExam" class="btn btn-sm btn-danger" type="button">
+                <i class="bi bi-x-lg"></i> Keluar Ujian
+            </button>
+        </div>
+    </div>
+    <div id="examFallbackBanner" class="exam-fallback-bar d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <i class="bi bi-info-circle-fill text-primary me-1"></i>
+            <span>Soal tidak muncul / muncul <em>"Maaf, saat ini tidak dapat membuka file"</em> / layar putih? Klik <strong>Mode Portal</strong> (paling stabil di semua browser), <strong>Buka Tab Baru</strong>, atau <strong>Salin Link</strong> untuk dibuka di Chrome.</span>
+        </div>
+        <button type="button" id="btnDismissExamBanner" class="btn btn-xs btn-outline-primary py-0 px-2">Tutup</button>
+    </div>
+    <iframe id="examIframe" src="" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen translate="no" class="notranslate"></iframe>
+    <div id="nativeExamContainer" class="d-none notranslate" translate="no"></div>
+    <div id="examExitConfirmOverlay" class="exam-exit-overlay d-none">
+        <div class="exam-exit-card shadow-lg">
+            <div class="text-danger fs-1 mb-2"><i class="bi bi-box-arrow-left"></i></div>
+            <h5 class="fw-bold text-dark mb-2">Keluar dari Halaman Ujian?</h5>
+            <p class="text-secondary small mb-4">Pastikan Anda sudah menekan tombol <strong>Kirim / Submit</strong> pada formulir ujian sebelum keluar.</p>
+            <div class="d-flex justify-content-center gap-2">
+                <button type="button" id="btnCancelExitExam" class="btn btn-outline-secondary px-3">Lanjutkan Ujian</button>
+                <button type="button" id="btnConfirmExitExam" class="btn btn-danger fw-bold px-4">Ya, Keluar Ujian</button>
+            </div>
+        </div>
+    </div>
+    <div id="examSubmitConfirmOverlay" class="exam-exit-overlay d-none">
+        <div class="exam-exit-card shadow-lg" style="max-width:420px;">
+            <div class="text-success fs-1 mb-2"><i class="bi bi-send-check-fill"></i></div>
+            <h5 class="fw-bold text-dark mb-2">Kirim Jawaban Ujian?</h5>
+            <p id="examSubmitConfirmSummary" class="text-secondary small mb-4">Yakin ingin mengirim jawaban ujian sekarang? Jawaban tidak dapat diubah setelah dikirim.</p>
+            <div class="d-flex justify-content-center gap-2">
+                <button type="button" id="btnCancelSubmitExam" class="btn btn-outline-secondary px-3">Periksa Lagi</button>
+                <button type="button" id="btnConfirmSubmitExam" class="btn btn-success fw-bold px-4">
+                    <i class="bi bi-check2-circle me-1"></i> Ya, Kirim Jawaban
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="examNewTabPasswordOverlay" class="exam-exit-overlay d-none">
+        <div class="exam-exit-card shadow-lg" style="max-width:420px;">
+            <div class="text-primary fs-1 mb-2"><i class="bi bi-shield-lock-fill"></i></div>
+            <h5 class="fw-bold text-dark mb-1">Sandi Buka Tab Baru</h5>
+            <p class="text-secondary small mb-3">Masukkan sandi dari pengawas/guru untuk membuka soal ujian di tab baru.</p>
+            <div class="input-group mb-2">
+                <input type="password" id="inputNewTabPassword" class="form-control text-center fw-bold" placeholder="Masukkan sandi..." autocomplete="off">
+                <button type="button" id="btnToggleNewTabPassword" class="btn btn-outline-secondary" title="Tampilkan/Sembunyikan">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+            <div id="newTabPasswordError" class="text-danger small fw-semibold mb-3 d-none"></div>
+            <div class="d-flex justify-content-center gap-2 mt-3">
+                <button type="button" id="btnCancelNewTabPassword" class="btn btn-outline-secondary px-3">Batal</button>
+                <button type="button" id="btnConfirmNewTabPassword" class="btn btn-primary fw-bold px-4">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Verifikasi &amp; Buka
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     ANTI-CHEAT OVERLAY
+====================================== -->
+<div id="antiCheatOverlay" style="display:none;">
+    <div class="anti-cheat-icon"><i class="bi bi-shield-x"></i></div>
+    <div class="anti-cheat-title">Peringatan Kecurangan Terdeteksi!</div>
+    <div class="anti-cheat-counter" id="antiCheatCountDisplay">0</div>
+    <div class="anti-cheat-message">
+        Sistem mendeteksi Anda berpindah tab atau meninggalkan halaman ujian.
+        Setiap pelanggaran dicatat otomatis ke sistem monitoring pengawas.
+    </div>
+    <div id="antiCheatWarningMsg" class="anti-cheat-warning mb-4 text-warning">
+        Harap fokus mengerjakan ujian dan tidak meninggalkan halaman ini.
+    </div>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button id="btnResumeExam" class="btn btn-warning btn-lg fw-bold" type="button">
+            <i class="bi bi-play-fill"></i> Lanjutkan Ujian
+        </button>
+        <button id="btnExitFromAntiCheat" class="btn btn-outline-light btn-lg fw-semibold d-none" type="button">
+            <i class="bi bi-box-arrow-left"></i> Keluar Ujian
+        </button>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL REVIEW SOAL
+====================================== -->
+<div class="modal fade" id="reviewModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="modal-title" id="reviewModalTitle"><i class="bi bi-eye-fill text-info me-2"></i>Review &amp; Kelola Soal Ujian</h5>
+                    <p class="text-secondary small mb-0" id="reviewModalSubTitle"></p>
+                </div>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4" id="reviewModalBody">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary"></div>
+                    <div class="mt-2 text-secondary">Memuat daftar soal...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL NILAI SISWA
+====================================== -->
+<div class="modal fade" id="scoresModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="modal-title" id="scoresModalTitle">Nilai Ujian</h5>
+                    <p class="text-secondary small mb-0" id="scoresModalSubTitle"></p>
+                </div>
+                <div class="d-flex gap-3 align-items-center">
+                    <div class="d-flex align-items-center gap-1">
+                        <label for="inputSKM" class="form-label mb-0 small text-white fw-semibold">SKM:</label>
+                        <input type="number" id="inputSKM" class="form-control form-control-sm text-center fw-bold" style="width: 70px;" value="75" min="0" max="100">
+                    </div>
+                    <button id="btnExportCSV" class="btn btn-sm btn-light text-primary fw-bold d-none">
+                        <i class="bi bi-download"></i> Export CSV
+                    </button>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+            </div>
+            <div class="modal-body p-4" id="scoresModalBody">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary"></div>
+                    <div class="mt-2 text-secondary">Memuat nilai...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL AI GENERATOR
+====================================== -->
+<div class="modal fade" id="aiModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header cbt-modal-header">
+                <div>
+                    <span class="ai-badge mb-2 d-inline-block">✨ AI Powered</span>
+                    <h5 class="modal-title">Generator Soal AI (Gemini)</h5>
+                </div>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">ID Test / Bank Soal Tujuan <span class="text-danger">*</span></label>
+                    <select class="form-select mb-2" id="aiTestSelect">
+                        <option value="">-- Pilih Bank Soal / Test (Opsional) --</option>
+                    </select>
+                    <input type="text" class="form-control" id="aiTestId" placeholder="Contoh: T01 atau TST001">
+                </div>
+
+                <div class="mb-3 position-relative">
+                    <label class="form-label fw-semibold">Materi / Topik Soal <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="aiMateri" placeholder="Ketik untuk mencari di Google Doc referensi atau tulis manual...">
+                        <button type="button" class="btn btn-outline-primary" id="btnSearchRefAi1" title="Cari judul materi dari Link Referensi Google Doc"><i class="bi bi-journal-text me-1"></i>Cari Doc</button>
+                    </div>
+                    <div id="aiMateriSuggestions1" class="list-group shadow-sm position-absolute w-100 d-none" style="z-index:1060; max-height:240px; overflow-y:auto;"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Detail Teks / Materi Dokumen <span class="text-muted">(Opsional - Tempel Teks Panjang)</span></label>
+                    <textarea class="form-control" id="aiDetailTeks" rows="4" placeholder="Tempel ringkasan materi, paragraf bacaan, atau rangkuman bab di sini..."></textarea>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Pilih Tipe Soal yang Ingin Digunakan <span class="text-muted">(Centang Kombinasi)</span></label>
+                        <div class="d-flex flex-wrap gap-3 p-2 bg-light rounded-3 border">
+                            <div class="form-check"><input class="form-check-input chkAiTipe" type="checkbox" value="Pilihan Ganda" id="chkPG1" checked><label class="form-check-label small fw-semibold" for="chkPG1">Pilihan Ganda</label></div>
+                            <div class="form-check"><input class="form-check-input chkAiTipe" type="checkbox" value="Pilihan Ganda Kompleks" id="chkPGK1" checked><label class="form-check-label small fw-semibold" for="chkPGK1">Pilihan Ganda Kompleks</label></div>
+                            <div class="form-check"><input class="form-check-input chkAiTipe" type="checkbox" value="Benar/Salah" id="chkBS1" checked><label class="form-check-label small fw-semibold" for="chkBS1">Benar/Salah</label></div>
+                            <div class="form-check"><input class="form-check-input chkAiTipe" type="checkbox" value="Menjodohkan" id="chkJodoh1" checked><label class="form-check-label small fw-semibold" for="chkJodoh1">Menjodohkan</label></div>
+                            <div class="form-check"><input class="form-check-input chkAiTipe" type="checkbox" value="Esai" id="chkEsai1" checked><label class="form-check-label small fw-semibold" for="chkEsai1">Esai</label></div>
+                        </div>
+                    </div>
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label fw-semibold">Level / Tingkat Kesulitan Soal <span class="text-muted">(Centang Kombinasi)</span></label>
+                        <div class="d-flex flex-wrap gap-3 p-2 bg-light rounded-3 border">
+                            <div class="form-check"><input class="form-check-input chkAiLevel" type="checkbox" value="Ringan" id="chkLvlRingan1" checked><label class="form-check-label small fw-semibold" for="chkLvlRingan1">Ringan (L1)</label></div>
+                            <div class="form-check"><input class="form-check-input chkAiLevel" type="checkbox" value="Mudah" id="chkLvlMudah1" checked><label class="form-check-label small fw-semibold" for="chkLvlMudah1">Mudah (L1)</label></div>
+                            <div class="form-check"><input class="form-check-input chkAiLevel" type="checkbox" value="Sedang" id="chkLvlSedang1" checked><label class="form-check-label small fw-semibold" for="chkLvlSedang1">Sedang (L2)</label></div>
+                            <div class="form-check"><input class="form-check-input chkAiLevel" type="checkbox" value="Sulit" id="chkLvlSulit1" checked><label class="form-check-label small fw-semibold" for="chkLvlSulit1">Sulit / HOTS (L3)</label></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-semibold">Jumlah Soal</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="aiJumlah" value="25" min="1" max="30">
+                            <button type="button" class="btn btn-outline-secondary fw-semibold ai-qty-preset" data-target="aiJumlah" data-val="20">20</button>
+                            <button type="button" class="btn btn-outline-primary fw-semibold ai-qty-preset" data-target="aiJumlah" data-val="25">25</button>
+                        </div>
+                    </div>
+                    <div class="col-12 mb-2">
+                        <div class="form-check form-switch p-2 ps-5 rounded-3 border bg-light">
+                            <input class="form-check-input" type="checkbox" role="switch" id="aiAutoImage" checked>
+                            <label class="form-check-label small fw-semibold" for="aiAutoImage">
+                                Buatkan Gambar / Ilustrasi AI otomatis (disimpan ke folder <code>Gambar Soal</code> bila soal membutuhkan gambar)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div id="aiResult" class="mt-2"></div>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button class="btn btn-primary fw-bold px-4" id="btnRunAI">
+                    <i class="bi bi-stars"></i> Generate Soal
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     TOAST
+====================================== -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:10090;">
+    <div id="appToast" class="toast">
+        <div class="toast-header">
+            <strong class="me-auto"><i class="bi bi-info-circle-fill text-info me-1"></i> PORTAL TEST</strong>
+            <button class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div id="toastMessage" class="toast-body">...</div>
+    </div>
+</div>
+
+<!-- =====================================
+     BOOTSTRAP & SCRIPTS
+====================================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../app.js"></script>
+
+</body>
+</html>
