@@ -1683,7 +1683,7 @@ Silakan buka link, masukkan PIN, lalu isi Nama Lengkap sesuai data sekolah.`};do
                         </div>
                     </div>
                 </div>
-            `);const g=(e.group||UI._activeChecklistGroup||"bedali").toLowerCase()==="kuttab"?"kuttab":"bedali";UI._activeChecklistGroup=g;const w=e.groupLabel||(g==="kuttab"?"Kuttab":"Bedali"),o=e.checklistSheetName||(g==="kuttab"?"Ceklist Kuttab":"Ceklist Per Siswa");t.innerHTML=`
+            `);const g=(e.group||UI._activeChecklistGroup||"bedali").toLowerCase()==="kuttab"?"kuttab":"bedali";UI._activeChecklistGroup=g;const w=e.groupLabel||(g==="kuttab"?"Kuttab":"Bedali"),o=e.ssName||(g==="kuttab"?"Ceklist_Ujian_Kuttab":"Ceklist_Ujian_Siswa");t.innerHTML=`
             <div class="card border-0 shadow-sm mb-3">
                 <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <div>
@@ -1698,7 +1698,7 @@ Silakan buka link, masukkan PIN, lalu isi Nama Lengkap sesuai data sekolah.`};do
                                 </button>
                             </div>
                         </div>
-                        <small class="text-muted">Aktif: <strong>TKB ${UTIL.escapeHtml(w)}</strong> \u2022 Lokasi Spreadsheet: <strong>${UTIL.escapeHtml(f)} / Ceklist_Ujian_Siswa (Tab: ${UTIL.escapeHtml(o)})</strong></small>
+                        <small class="text-muted">Aktif: <strong>TKB ${UTIL.escapeHtml(w)}</strong> \u2022 Lokasi Spreadsheet: <strong>${UTIL.escapeHtml(f)} / ${UTIL.escapeHtml(o)}</strong></small>
                     </div>
                     <div class="d-flex flex-wrap gap-2">
                         <input type="file" id="chkRosterFileInput" accept=".xlsx,.xls,.csv,.tsv" class="d-none">
